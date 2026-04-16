@@ -1,7 +1,10 @@
+from rest_framework.authtoken.views import obtain_auth_token
 from django.urls import path
 from .views import StudentView, department, faculty, course, enrollment
 
 urlpatterns = [
+    path('api/token/', obtain_auth_token),
+
     path('api/department/', department),
     path('api/department/<int:id>/', department),
 
